@@ -1,0 +1,47 @@
+name: Build ejecutables
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            nombre: organizar-windows.exe
+          - os: macos-latest
+            nombre: organizar-mac
+          - os: ubuntu-latest
+            nombre: organizar-linux
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar PyInstaller
+        run: pip install pyinstaller
+
+      - name: Compilar ejecutable
+        run: pyinstaller --onefile organizar.py
+
+      - name: Renombrar ejecutable (Windows)
+        if: matrix.os == 'windows-latest'
+        run: mv dist/organizar.exe dist/${{ matrix.nombre }}
+
+      - name: Renombrar ejecutable (Mac/Linux)
+        if: matrix.os != 'windows-latest'
+        run: mv dist/organizar dist/${{ matrix.nombre }}
+
+      - name: Subir al Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.nombre }}
