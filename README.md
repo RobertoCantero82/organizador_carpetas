@@ -1,12 +1,6 @@
-```
-██████╗  ██████╗
-██╔══██╗██╔════╝
-██████╔╝██║
-██╔══██╗██║
-██║  ██║╚██████╗
-╚═╝  ╚═╝ ╚═════╝
-  by Roberto Cantero
-```
+<p align="center">
+  <img src="rc_logo_animado.svg" alt="RC logo animado" width="680"/>
+</p>
 
 # Organizador de Carpetas para Windows
 
